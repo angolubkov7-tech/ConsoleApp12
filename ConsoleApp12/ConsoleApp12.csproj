@@ -43,8 +43,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Classes\BankAccount.cs" />
-    <Compile Include="Classes\BankAccountFactory.cs" />
+    <Compile Include="Classes\Building.cs" />
+    <Compile Include="Classes\Creator.cs" />
     <Compile Include="Classes\BankTransaction.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
