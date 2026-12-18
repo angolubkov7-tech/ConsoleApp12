@@ -18,6 +18,15 @@ namespace ConsoleApp12.Classes
         private string holder;
         private List<BankTransaction> transactions = new List<BankTransaction>();
 
+        public BankTransaction this[int index]
+        {
+            get
+            {
+                if(index < 0  || index >= transactions.Count) { throw new ArgumentOutOfRangeException(nameof(index)); }
+                return transactions[index];
+            }
+        }
+
         private static int GenerateAccountNumber()
         {
             int number = nextAccountNumber;
@@ -61,7 +70,7 @@ namespace ConsoleApp12.Classes
             get { return type; }
         }
 
-        private string Holder
+        public string Holder
         {
             get { return holder; }
             set { holder = value; }
@@ -122,12 +131,17 @@ namespace ConsoleApp12.Classes
             if (db > balance)
                 Console.WriteLine($"Недостаточно средств на счёте {Type}");
             else
+            {
                 balance -= db;
+                transactions.Add(new BankTransaction(-db));
+            }
+                
         }
 
         public void Put(decimal bd)
         {
             balance += bd;
+            transactions.Add(new BankTransaction(bd));
         }
 
         public void Conclusion()
@@ -135,6 +149,7 @@ namespace ConsoleApp12.Classes
             Console.WriteLine($"Номер счёта: {accountNumber}");
             Console.WriteLine($"Баланс: {balance:F2} руб.");
             Console.WriteLine($"Тип: {TypeToRussian(type)}");
+            Console.WriteLine($"Держатель: {holder ?? "(не указан)"}");
         }
 
         private static string TypeToRussian(AccountType t)
@@ -148,7 +163,7 @@ namespace ConsoleApp12.Classes
 
         public override string ToString()
         {
-            return $"Счёт № {accountNumber} | тип: {TypeToRussian(type)} | баланс: {balance:F2} руб.";
+            return $"Счёт № {accountNumber} | тип: {TypeToRussian(type)} | баланс: {balance:F2} руб. | владелец: {holder ?? "не указан"}";
         }
 
         public void Transfer(BankAccount fromAccount, decimal amount)
