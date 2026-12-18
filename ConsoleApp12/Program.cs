@@ -1,38 +1,45 @@
-﻿using System;
-using ConsoleApp12.Classes;
+﻿using ConsoleApp12.Classes;
+using System;
 
 namespace Medvedev
 {
-    class Program
+    using ConsoleApp12.Classes.Medvedev;
+    using System;
+
+    namespace Medvedev
     {
-        public static void Main()
+        class Program
         {
-            int n1 = Creator.CreateBuild();
-            int n2 = Creator.CreateBuild(15, 5, 60, 2);
-            int n3 = Creator.CreateBuild(30, 10, 120, 4);
+            public static void Main()
+            {
+                Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-            Building b3 = Creator.GetBuilding(n3);
-            b3.SetHeight(45.5);
-            b3.SetFloors(15);
-            b3.SetApartments(180);
-            b3.SetEntrances(3);
+                int n1 = Creator.CreateBuild();
+                int n2 = Creator.CreateBuild(15, 5, 60, 2);
+                int n3 = Creator.CreateBuild(30, 10, 120, 4);
 
-            Building b1 = Creator.GetBuilding(n1);
-            Building b2 = Creator.GetBuilding(n2);
+                Building b3 = Creator.GetBuilding(n3);
+                b3.Height = 45.5;
+                b3.Floors = 15;
+                b3.Apartments = 180;
+                b3.Entrances = 3;
 
-            b1.Print();
-            Console.WriteLine();
-            b2.Print();
-            Console.WriteLine();
-            b3.Print();
-            Console.WriteLine();
+                Building b1 = Creator.GetBuilding(n1);
+                Building b2 = Creator.GetBuilding(n2);
 
-            Console.WriteLine($"Всего зданий: {Creator.Count}");
+                b1.Print();
+                Console.WriteLine();
+                b2.Print();
+                Console.WriteLine();
+                b3.Print();
+                Console.WriteLine();
 
-            Console.WriteLine($"\nУдаляем здание с номером №2 {n2}");
-            bool remove = Creator.RemoveBuilding(n2);
-            Console.WriteLine(remove ? "Удаленно" : "Здание не найдено");
+                Console.WriteLine($"Всего зданий: {Creator.Count}");
 
+                Console.WriteLine($"\nУдаляем здание с номером №{n2}");
+                bool remove = Creator.RemoveBuilding(n2);
+                Console.WriteLine(remove ? "Удалено" : "Здание не найдено");
+            }
         }
     }
 }

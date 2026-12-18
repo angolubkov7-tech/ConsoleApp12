@@ -30,65 +30,65 @@ namespace ConsoleApp12.Classes
 
         internal Building(double height, int floors) : this()
         {
-            SetHeight(height);
-            SetFloors(floors);
+            Height = height;
+            Floors = floors;
         }
 
         internal Building(double height, int floors, int apartments, int entrances) : this()
         {
-            SetHeight(height);
-            SetFloors(floors);
-            SetApartments(apartments);
-            SetEntrances(entrances);
+            Height = height;
+            Floors = floors;
+            Apartments = apartments;
+            Entrances = entrances;
         }
 
-        public void SetHeight(double height)
+        public int Number 
         {
-            if (height > 0) { this.height = height; }
+            get { return number; }
         }
 
-        public void SetFloors(int floors)
+        public double Height
         {
-            if (floors > 0) { this.floors = floors; }
+            get { return height; }
+            set { if (value > 0) height = value; }
         }
 
-        public void SetApartments(int apartments)
+        public int Floors
         {
-            if (apartments > 0) { this.apartments = apartments; }
+            get { return floors; }
+            set { if (value > 0) floors = value; }
         }
 
-        public void SetEntrances(int entrances)
+        public int Apartments
         {
-            if (entrances > 0) { this.entrances = entrances; }
+            get { return apartments; }
+            set { if (value > 0) apartments = value; }
         }
 
-        //Методы присвоения
-        public int GetNumber() { return number; }
-        public double GetHeight() { return height; }
-        public int GetFloors() { return floors; }
-        public int GetApartments() { return apartments; }
-        public int GetEntrances() { return entrances; }
+        public int Entrances
+        {
+            get { return entrances; }
+            set { if (value > 0) entrances = value; }
+        }
 
-        //Методы вычислений
         public double FloorHeight()
         {
-            if (floors == 0) return 0;
+            if(floors == 0) return 0;
             return height / floors;
         }
 
-        //Вычисления квартир в одном подьезде
         public double ApartmentsPerEntrance()
         {
             if (entrances == 0) return 0;
-            return apartments / entrances;
+            return (double)apartments / entrances;
         }
 
-        //Количество квартир на одном этаже
         public double ApartmentsPerFloor()
         {
             if (floors == 0) return 0;
             return (double)apartments / floors;
         }
+        
 
         //Печать
         public void Print()
